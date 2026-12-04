@@ -18,19 +18,29 @@ if ($env:JAVA_HOME -and (Test-Path "$env:JAVA_HOME\bin\javaw.exe")) {
     $javaExe = "$env:JAVA_HOME\bin\javaw.exe"
 } elseif (Get-Command javaw.exe -ErrorAction SilentlyContinue) {
     $javaExe = (Get-Command javaw.exe).Source
+    $env:JAVA_HOME = Split-Path (Split-Path $javaExe -Parent) -Parent
 } elseif (Test-Path "$env:USERPROFILE\.jdks\ms-21.0.11\bin\javaw.exe") {
-    $javaExe = "$env:USERPROFILE\.jdks\ms-21.0.11\bin\javaw.exe"
+    $env:JAVA_HOME = "$env:USERPROFILE\.jdks\ms-21.0.11"
+    $javaExe = "$env:JAVA_HOME\bin\javaw.exe"
 }
 
 if (-not $javaExe) {
     Write-Host "Error: No se encontró Java 21 (javaw.exe). Instala JDK 21 y configura JAVA_HOME o PATH." -ForegroundColor Red
     exit 1
 }
+$env:PATH = "$env:JAVA_HOME\bin;$env:PATH"
 
 $jarPath = Join-Path $PSScriptRoot "target\libreria-mariale-desktop-1.0.0.jar"
 if (-not (Test-Path $jarPath)) {
-    Write-Host "No se encontró el JAR compilado. Ejecuta primero: mvn clean package -DskipTests" -ForegroundColor Yellow
-    exit 1
+    Write-Host "Primera ejecución detectada: compilando con Maven Wrapper (mvnw.cmd)..." -ForegroundColor Yellow
+    Push-Location $PSScriptRoot
+    & ".\mvnw.cmd" clean package -DskipTests
+    $exitCode = $LASTEXITCODE
+    Pop-Location
+    if ($exitCode -ne 0) {
+        Write-Host "Error al compilar el proyecto." -ForegroundColor Red
+        exit 1
+    }
 }
 
 Write-Host "Abriendo Librería Mariale (Escritorio Java + Spring Boot + MySQL 8)..." -ForegroundColor Cyan

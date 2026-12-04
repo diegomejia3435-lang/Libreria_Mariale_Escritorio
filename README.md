@@ -18,33 +18,28 @@ Para compilar y ejecutar este proyecto en cualquier computadora, instala previam
      ```
      *(Debe mostrar versión `21.x.x`).*
 
-2. **Apache Maven 3.9+** *(opcional si ejecutas desde IntelliJ IDEA, Eclipse o NetBeans con Maven integrado)*
-   - Descarga: [Apache Maven](https://maven.apache.org/download.cgi) y agrega `bin/` a tu `PATH`.
-   - Verifica en terminal:
-     ```bash
-     mvn -version
-     ```
-
-3. **MySQL Server 8.0+** (y opcionalmente **MySQL Workbench**)
+2. **MySQL Server 8.0+** (y opcionalmente **MySQL Workbench**)
    - Descarga: [MySQL Community Downloads](https://dev.mysql.com/downloads/installer/).
    - Asegúrate de que el servicio de MySQL esté iniciado en el puerto **`3306`** (`localhost:3306`).
    - Recuerda el usuario y contraseña configurados durante la instalación (por defecto en este proyecto: `root` / `1234`).
 
-4. **Git**
+3. **Git** *(o descargar el ZIP desde GitHub)*
    - Descarga: [Git](https://git-scm.com/downloads).
+
+> **No necesitas instalar Apache Maven:** el proyecto incluye **Maven Wrapper (`mvnw.cmd` / `mvnw`)**, que descarga Maven automáticamente la primera vez si el proyecto aún no ha sido compilado.
 
 ---
 
-## 2. Instalación paso a paso (en una PC nueva)
+## 2. Instalación y arranque en 1 clic (en una PC nueva)
 
-### Paso 1: Clonar el repositorio
+### Paso 1: Descargar o clonar el repositorio
 ```bash
 git clone https://github.com/diegomejia3435-lang/Libreria_Mariale_Escritorio.git
 cd Libreria_Mariale_Escritorio
 ```
 
-### Paso 2: Configurar la conexión a MySQL 8
-Abre el archivo `src/main/resources/application.properties` y verifica (o ajusta) tu usuario y contraseña de MySQL:
+### Paso 2: Configurar la contraseña de MySQL 8 (solo si no usas `root` / `1234`)
+Abre `src/main/resources/application.properties` y ajusta tu usuario/contraseña de MySQL si es distinta a `root` / `1234`:
 
 ```properties
 spring.datasource.url=jdbc:mysql://${DB_HOST:localhost}:${DB_PORT:3306}/${DB_NAME:libreria_mariale}?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=America/Lima
@@ -52,34 +47,25 @@ spring.datasource.username=${DB_USERNAME:root}
 spring.datasource.password=${DB_PASSWORD:1234}
 ```
 
-> **Importante:** No necesitas crear las tablas manualmente. Al arrancar por primera vez:
+> **Importante:** No necesitas crear tablas manualmente. Al arrancar por primera vez:
 > - MySQL crea automáticamente la base de datos **`libreria_mariale`** (`createDatabaseIfNotExist=true`).
 > - **Hibernate (`ddl-auto=update`)** crea las 6 tablas (`usuarios`, `proveedores`, `productos`, `ventas`, `detalle_ventas`, `movimientos_stock`).
 > - **`DataInitializer`** inserta automáticamente los 2 usuarios, los 3 proveedores fijos, los 16 productos base y ventas de ejemplo.
 > - Si prefieres revisar o crear la base de datos manualmente desde MySQL Workbench, también se incluye el script `database/libreria_mariale_mysql.sql`.
 
-### Paso 3: Compilar y empaquetar el proyecto
-Ejecuta desde la raíz del proyecto:
-```bash
-mvn clean package -DskipTests
-```
-Esto descargará las dependencias de Maven (solo la primera vez) y generará el ejecutable en:
-`target/libreria-mariale-desktop-1.0.0.jar`
+### Paso 3: Ejecutar la aplicación de escritorio
 
-*(Si deseas ejecutar también las pruebas automatizadas antes de empaquetar, usa `mvn clean package`).*
-
-### Paso 4: Ejecutar la aplicación de escritorio
-
-Tienes **cuatro formas** de abrir la aplicación:
-
-- **Opción A – Doble clic en Windows (recomendada, sin consola negra):**
+- **Opción A – Doble clic en Windows (recomendada):**
   Haz doble clic sobre **`Abrir_Libreria_Mariale.bat`**.
-- **Opción B – Desde PowerShell (pasando credenciales personalizadas de MySQL):**
+  - **La primera vez:** detecta automáticamente que aún no existe el `.jar`, compila el proyecto usando `mvnw.cmd` (necesita internet solo esa primera vez) y luego abre la ventana de la aplicación automáticamente.
+  - **Las siguientes veces:** abre la ventana gráfica al instante sin consola negra ni conexión a internet.
+- **Opción B – Desde PowerShell (pasando otra contraseña de MySQL sin editar archivos):**
   ```powershell
   .\iniciar-escritorio.ps1 -DbUser root -DbPassword TU_CLAVE_MYSQL
   ```
-- **Opción C – Comando directo (Windows / Linux / macOS):**
+- **Opción C – Compilación y ejecución manual (Windows / Linux / macOS):**
   ```bash
+  ./mvnw clean package -DskipTests
   java -Dsun.java2d.d3d=false -Dsun.java2d.noddraw=true -jar target/libreria-mariale-desktop-1.0.0.jar
   ```
 - **Opción D – Desde tu IDE (IntelliJ IDEA, VS Code, Eclipse o NetBeans):**

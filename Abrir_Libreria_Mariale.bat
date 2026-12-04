@@ -5,22 +5,31 @@ cd /d "%~dp0"
 
 set "JAR_PATH=%~dp0target\libreria-mariale-desktop-1.0.0.jar"
 set "JAVAW_BIN="
-set "JAVA_BIN="
 
-:: 1. Detectar Java 21 (JAVA_HOME, PATH o rutas comunes)
+:: 1. Detectar Java 21 (JAVA_HOME, PATH o carpeta .jdks del usuario)
 if defined JAVA_HOME if exist "%JAVA_HOME%\bin\javaw.exe" (
     set "JAVAW_BIN=%JAVA_HOME%\bin\javaw.exe"
-    set "JAVA_BIN=%JAVA_HOME%\bin\java.exe"
 )
+
 if not defined JAVAW_BIN (
     for %%I in (javaw.exe) do if not "%%~$PATH:I"=="" (
         set "JAVAW_BIN=%%~$PATH:I"
         for %%J in ("%%~dpI..") do set "JAVA_HOME=%%~fJ"
     )
 )
+
 if not defined JAVAW_BIN if exist "%USERPROFILE%\.jdks\ms-21.0.11\bin\javaw.exe" (
     set "JAVA_HOME=%USERPROFILE%\.jdks\ms-21.0.11"
-    set "JAVAW_BIN=%JAVA_HOME%\bin\javaw.exe"
+    set "JAVAW_BIN=%USERPROFILE%\.jdks\ms-21.0.11\bin\javaw.exe"
+)
+
+if not defined JAVAW_BIN if exist "%USERPROFILE%\.jdks" (
+    for /d %%D in ("%USERPROFILE%\.jdks\*") do (
+        if not defined JAVAW_BIN if exist "%%~fD\bin\javaw.exe" (
+            set "JAVA_HOME=%%~fD"
+            set "JAVAW_BIN=%%~fD\bin\javaw.exe"
+        )
+    )
 )
 
 if not defined JAVAW_BIN (
@@ -30,7 +39,7 @@ if not defined JAVAW_BIN (
     exit /b 1
 )
 
-set "PATH=%JAVA_HOME%\bin;%PATH%"
+if defined JAVA_HOME set "PATH=%JAVA_HOME%\bin;%PATH%"
 
 :: 2. Si es la primera vez y aun no existe el JAR, compilar automaticamente con Maven Wrapper
 if not exist "%JAR_PATH%" (

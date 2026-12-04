@@ -113,7 +113,7 @@ public final class ProductDialogs {
         actions.setAlignmentX(Component.LEFT_ALIGNMENT);
 
         JButton btnCancel = UiComponents.button("Cancelar", UiComponents.ButtonVariant.SECONDARY);
-        JButton btnSave = UiComponents.button(existing == null ? "✓ Guardar producto" : "✓ Guardar cambios", UiComponents.ButtonVariant.PRIMARY);
+        JButton btnSave = UiComponents.button(existing == null ? "Guardar producto" : "Guardar cambios", UiComponents.ButtonVariant.PRIMARY);
         btnCancel.addActionListener(e -> dialog.dispose());
 
         btnSave.addActionListener(e -> {
@@ -333,7 +333,7 @@ public final class ProductDialogs {
 
             List<ProductoResponse> criticos = productoService.listarPorReponer();
             if (criticos.isEmpty()) {
-                JLabel ok = new JLabel("✓ Excelente: todos tus productos están por encima del umbral mínimo.");
+                JLabel ok = new JLabel("Excelente: todos tus productos están por encima del umbral mínimo.");
                 ok.setFont(ThemeManager.bodyBold());
                 ok.setForeground(ThemeManager.successText());
                 body.add(ok);
@@ -351,7 +351,7 @@ public final class ProductDialogs {
 
                     Proveedor info = provMap.get(entry.getKey());
                     String tel = info != null ? " · Teléfono: " + info.getTelefono() + " (" + info.getEspecialidad() + ")" : "";
-                    JLabel provLbl = new JLabel("🚚 " + entry.getKey() + tel);
+                    JLabel provLbl = new JLabel("" + entry.getKey() + tel);
                     provLbl.setFont(ThemeManager.subtitle());
                     provLbl.setForeground(ThemeManager.textPrimary());
                     provLbl.setAlignmentX(Component.LEFT_ALIGNMENT);

@@ -247,7 +247,7 @@ public final class UiComponents {
                 if (value instanceof EstadoStock est) {
                     switch (est) {
                         case AGOTADO -> {
-                            lbl.setText("✕ Agotado");
+                            lbl.setText("x Agotado");
                             lbl.setBackground(ThemeManager.dangerBg());
                             lbl.setForeground(ThemeManager.dangerText());
                         }
@@ -296,7 +296,7 @@ public final class UiComponents {
         JPanel right = new JPanel(new FlowLayout(FlowLayout.RIGHT, 8, 0));
         right.setOpaque(false);
 
-        JButton contrastBtn = smallA11yBtn("◐ Alto contraste", ThemeManager.isHighContrast());
+        JButton contrastBtn = smallA11yBtn("Alto contraste", ThemeManager.isHighContrast());
         contrastBtn.addActionListener(e -> ThemeManager.setHighContrast(!ThemeManager.isHighContrast()));
         right.add(contrastBtn);
 

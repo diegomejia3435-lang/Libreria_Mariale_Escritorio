@@ -76,7 +76,7 @@ public class VentasPanel extends JPanel implements RefreshablePanel {
         hLeft.add(title);
         hLeft.add(sub);
 
-        JLabel dateLbl = new JLabel("📅 " + UiComponents.todayLong());
+        JLabel dateLbl = new JLabel("" + UiComponents.todayLong());
         dateLbl.setFont(ThemeManager.smallBold());
         dateLbl.setForeground(ThemeManager.textPrimary());
         header.add(hLeft, BorderLayout.WEST);
@@ -291,7 +291,7 @@ public class VentasPanel extends JPanel implements RefreshablePanel {
             err.setBorder(new EmptyBorder(10, 12, 10, 12));
             err.setMaximumSize(new Dimension(Integer.MAX_VALUE, 60));
             err.setAlignmentX(Component.LEFT_ALIGNMENT);
-            JLabel errLbl = new JLabel("<html>⚠️ " + stockAlert + "</html>");
+            JLabel errLbl = new JLabel("<html>[!] " + stockAlert + "</html>");
             errLbl.setFont(ThemeManager.smallBold());
             errLbl.setForeground(ThemeManager.dangerText());
             err.add(errLbl, BorderLayout.CENTER);
@@ -363,7 +363,7 @@ public class VentasPanel extends JPanel implements RefreshablePanel {
                 btnPlus.setEnabled(item.cantidad < item.producto.stock());
                 btnPlus.addActionListener(e -> setCartQty(item.producto.id(), item.cantidad + 1));
 
-                JButton btnDel = UiComponents.button("✕", UiComponents.ButtonVariant.OUTLINE_DANGER);
+                JButton btnDel = UiComponents.button("X", UiComponents.ButtonVariant.OUTLINE_DANGER);
                 btnDel.setPreferredSize(new Dimension(44, 44));
                 btnDel.addActionListener(e -> setCartQty(item.producto.id(), 0));
 
@@ -406,9 +406,9 @@ public class VentasPanel extends JPanel implements RefreshablePanel {
         payToggle.setMaximumSize(new Dimension(Integer.MAX_VALUE, 48));
         payToggle.setAlignmentX(Component.LEFT_ALIGNMENT);
 
-        JButton btnEfec = UiComponents.button("💵 Efectivo",
+        JButton btnEfec = UiComponents.button("Efectivo",
                 medioPago == MedioPago.EFECTIVO ? UiComponents.ButtonVariant.PRIMARY : UiComponents.ButtonVariant.SECONDARY);
-        JButton btnYape = UiComponents.button("📱 Yape",
+        JButton btnYape = UiComponents.button("Yape",
                 medioPago == MedioPago.YAPE ? UiComponents.ButtonVariant.PRIMARY : UiComponents.ButtonVariant.SECONDARY);
         btnEfec.addActionListener(e -> {
             medioPago = MedioPago.EFECTIVO;
@@ -436,7 +436,7 @@ public class VentasPanel extends JPanel implements RefreshablePanel {
         payPanel.setBorder(new EmptyBorder(12, 14, 12, 14));
         payPanel.setAlignmentX(Component.LEFT_ALIGNMENT);
 
-        JButton btnConfirm = UiComponents.button("✓ 3. Confirmar venta (" + UiComponents.money(total) + ")", UiComponents.ButtonVariant.PRIMARY);
+        JButton btnConfirm = UiComponents.button("3. Confirmar venta (" + UiComponents.money(total) + ")", UiComponents.ButtonVariant.PRIMARY);
         btnConfirm.setAlignmentX(Component.LEFT_ALIGNMENT);
         btnConfirm.setMaximumSize(new Dimension(Integer.MAX_VALUE, 50));
 
@@ -481,7 +481,7 @@ public class VentasPanel extends JPanel implements RefreshablePanel {
 
             BigDecimal vuelto = efectivoInsuficiente ? BigDecimal.ZERO : recibidoParsed.subtract(total).max(BigDecimal.ZERO);
             JLabel vueltoLbl = new JLabel(efectivoInsuficiente
-                    ? "⚠️ El monto recibido es menor al total (" + UiComponents.money(total) + ")."
+                    ? "[!] El monto recibido es menor al total (" + UiComponents.money(total) + ")."
                     : "Vuelto a entregar: " + UiComponents.money(cart.isEmpty() ? BigDecimal.ZERO : vuelto));
             vueltoLbl.setFont(ThemeManager.bodyBold());
             vueltoLbl.setForeground(efectivoInsuficiente ? ThemeManager.dangerText() : ThemeManager.successText());
@@ -495,12 +495,12 @@ public class VentasPanel extends JPanel implements RefreshablePanel {
                         BigDecimal r = montoRecibidoText.isEmpty() ? total : new BigDecimal(montoRecibidoText.replace(",", "."));
                         boolean insuf = r.compareTo(total) < 0;
                         vueltoLbl.setText(insuf
-                                ? "⚠️ El monto recibido es menor al total (" + UiComponents.money(total) + ")."
+                                ? "[!] El monto recibido es menor al total (" + UiComponents.money(total) + ")."
                                 : "Vuelto a entregar: " + UiComponents.money(cart.isEmpty() ? BigDecimal.ZERO : r.subtract(total)));
                         vueltoLbl.setForeground(insuf ? ThemeManager.dangerText() : ThemeManager.successText());
                         btnConfirm.setEnabled(!cart.isEmpty() && !insuf);
                     } catch (NumberFormatException ex) {
-                        vueltoLbl.setText("⚠️ Ingresa un monto numérico válido.");
+                        vueltoLbl.setText("[!] Ingresa un monto numérico válido.");
                         vueltoLbl.setForeground(ThemeManager.dangerText());
                         btnConfirm.setEnabled(false);
                     }
@@ -609,7 +609,7 @@ public class VentasPanel extends JPanel implements RefreshablePanel {
             sb.append("  • ").append(d.nombreProducto()).append(" × ").append(d.cantidad())
                     .append(" = ").append(UiComponents.money(d.subtotal())).append("\n");
         }
-        sb.append("\n✓ El inventario se ha actualizado automáticamente en MySQL.");
+        sb.append("\nEl inventario se ha actualizado automáticamente en MySQL.");
 
         JOptionPane.showMessageDialog(this, sb.toString(), "Confirmación de venta – " + v.numeroVenta(),
                 JOptionPane.INFORMATION_MESSAGE);

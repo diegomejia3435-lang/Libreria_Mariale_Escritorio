@@ -72,7 +72,7 @@ public class ProductosPanel extends JPanel implements RefreshablePanel {
 
         JPanel searchWrap = new JPanel(new BorderLayout(8, 0));
         searchWrap.setOpaque(false);
-        JLabel sLbl = new JLabel("🔍 Buscar [F2]:");
+        JLabel sLbl = new JLabel("Buscar [F2]:");
         sLbl.setFont(ThemeManager.bodyBold());
         sLbl.setForeground(ThemeManager.textPrimary());
         searchField = UiComponents.textField("Buscar por nombre, código o categoría (F2)");

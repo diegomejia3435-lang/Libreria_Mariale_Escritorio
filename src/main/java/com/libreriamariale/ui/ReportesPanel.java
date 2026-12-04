@@ -71,7 +71,7 @@ public class ReportesPanel extends JPanel implements RefreshablePanel {
         hRight.add(periodoBtn("Esta semana", "semana"));
         hRight.add(periodoBtn("Este mes", "mes"));
 
-        JButton btnCsv = UiComponents.button("⬇ Exportar CSV", UiComponents.ButtonVariant.SECONDARY);
+        JButton btnCsv = UiComponents.button("Exportar CSV", UiComponents.ButtonVariant.SECONDARY);
         btnCsv.addActionListener(e -> exportarCsv(periodo));
         hRight.add(btnCsv);
 
@@ -121,9 +121,9 @@ public class ReportesPanel extends JPanel implements RefreshablePanel {
         JPanel leg = new JPanel(new GridLayout(1, 2, 14, 0));
         leg.setOpaque(false);
         leg.setAlignmentX(Component.LEFT_ALIGNMENT);
-        leg.add(UiComponents.kpiCard("💵 Efectivo (" + efecPct + "%)", UiComponents.money(r.totalEfectivo()),
+        leg.add(UiComponents.kpiCard("Efectivo (" + efecPct + "%)", UiComponents.money(r.totalEfectivo()),
                 r.cantidadEfectivo() + " transacciones", ThemeManager.textPrimary()));
-        leg.add(UiComponents.kpiCard("📱 Yape (" + yapePct + "%)", UiComponents.money(r.totalYape()),
+        leg.add(UiComponents.kpiCard("Yape (" + yapePct + "%)", UiComponents.money(r.totalYape()),
                 r.cantidadYape() + " transacciones", ThemeManager.yapeText()));
         splitCard.add(leg);
 
@@ -141,7 +141,7 @@ public class ReportesPanel extends JPanel implements RefreshablePanel {
         JLabel vTitle = new JLabel("Detalle de ventas (" + r.numeroVentas() + ")");
         vTitle.setFont(ThemeManager.subtitle());
         vTitle.setForeground(ThemeManager.textPrimary());
-        JButton btnSem = UiComponents.button("📊 Ver reporte semanal (gráfico)", UiComponents.ButtonVariant.PRIMARY);
+        JButton btnSem = UiComponents.button("Ver reporte semanal (gráfico)", UiComponents.ButtonVariant.PRIMARY);
         btnSem.addActionListener(e -> {
             vistaSemanal = true;
             refresh();
@@ -209,7 +209,7 @@ public class ReportesPanel extends JPanel implements RefreshablePanel {
             vistaSemanal = false;
             refresh();
         });
-        JButton btnCsv = UiComponents.button("⬇ Exportar CSV semanal", UiComponents.ButtonVariant.PRIMARY);
+        JButton btnCsv = UiComponents.button("Exportar CSV semanal", UiComponents.ButtonVariant.PRIMARY);
         btnCsv.addActionListener(e -> exportarCsv("semana"));
         hRight.add(btnBack);
         hRight.add(btnCsv);

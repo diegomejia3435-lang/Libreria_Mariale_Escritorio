@@ -30,19 +30,37 @@ public final class ThemeManager {
         }
     }
 
-    private static final Preferences PREFS = Preferences.userNodeForPackage(ThemeManager.class);
-    private static boolean highContrast = PREFS.getBoolean("highContrast", false);
+    private static final Preferences PREFS = loadPrefsSafely();
+    private static boolean highContrast = loadHighContrast();
     private static FontScale fontScale = loadFontScale();
     private static final List<Runnable> LISTENERS = new ArrayList<>();
 
     private ThemeManager() {
     }
 
-    private static FontScale loadFontScale() {
-        String name = PREFS.get("fontScale", FontScale.NORMAL.name());
+    private static Preferences loadPrefsSafely() {
         try {
+            return Preferences.userNodeForPackage(ThemeManager.class);
+        } catch (Throwable ignored) {
+            return null;
+        }
+    }
+
+    private static boolean loadHighContrast() {
+        if (PREFS == null) return false;
+        try {
+            return PREFS.getBoolean("highContrast", false);
+        } catch (Throwable ignored) {
+            return false;
+        }
+    }
+
+    private static FontScale loadFontScale() {
+        if (PREFS == null) return FontScale.NORMAL;
+        try {
+            String name = PREFS.get("fontScale", FontScale.NORMAL.name());
             return FontScale.valueOf(name);
-        } catch (IllegalArgumentException e) {
+        } catch (Throwable ignored) {
             return FontScale.NORMAL;
         }
     }
@@ -67,7 +85,9 @@ public final class ThemeManager {
 
     public static void setHighContrast(boolean enabled) {
         highContrast = enabled;
-        PREFS.putBoolean("highContrast", enabled);
+        if (PREFS != null) {
+            try { PREFS.putBoolean("highContrast", enabled); } catch (Throwable ignored) {}
+        }
         notifyListeners();
     }
 
@@ -77,7 +97,9 @@ public final class ThemeManager {
 
     public static void setFontScale(FontScale scale) {
         fontScale = scale;
-        PREFS.put("fontScale", scale.name());
+        if (PREFS != null) {
+            try { PREFS.put("fontScale", scale.name()); } catch (Throwable ignored) {}
+        }
         notifyListeners();
     }
 

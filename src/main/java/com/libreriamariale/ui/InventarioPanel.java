@@ -73,12 +73,12 @@ public class InventarioPanel extends JPanel implements RefreshablePanel {
         header.add(hLeft, BorderLayout.WEST);
 
         if (owner) {
-            JButton btnPorReponer = UiComponents.button("⚠️ Ver productos por reponer (" + (bajoCount + agotadoCount) + ")", UiComponents.ButtonVariant.PRIMARY);
+            JButton btnPorReponer = UiComponents.button("[!] Ver productos por reponer (" + (bajoCount + agotadoCount) + ")", UiComponents.ButtonVariant.PRIMARY);
             btnPorReponer.addActionListener(e -> ProductDialogs.showProductosPorReponer(
                     SwingUtilities.getWindowAncestor(this), productoService, proveedorRepository, this::refresh));
             header.add(btnPorReponer, BorderLayout.EAST);
         } else {
-            JLabel ro = new JLabel("🔒 Solo lectura");
+            JLabel ro = new JLabel("Solo lectura");
             ro.setFont(ThemeManager.bodyBold());
             ro.setForeground(ThemeManager.textPrimary());
             ro.setOpaque(true);
@@ -112,7 +112,7 @@ public class InventarioPanel extends JPanel implements RefreshablePanel {
         JPanel leftFilters = new JPanel(new FlowLayout(FlowLayout.LEFT, 10, 0));
         leftFilters.setOpaque(false);
 
-        JLabel sLbl = new JLabel("🔍 Buscar [F2]:");
+        JLabel sLbl = new JLabel("Buscar [F2]:");
         sLbl.setFont(ThemeManager.bodyBold());
         sLbl.setForeground(ThemeManager.textPrimary());
         searchField = UiComponents.textField("Buscar producto o código (F2)");
@@ -162,7 +162,7 @@ public class InventarioPanel extends JPanel implements RefreshablePanel {
         footerLabel = new JLabel("0 productos");
         footerLabel.setFont(ThemeManager.smallBold());
         footerLabel.setForeground(ThemeManager.textSecondary());
-        JLabel syncLbl = new JLabel("✓ Inventario sincronizado en tiempo real con MySQL");
+        JLabel syncLbl = new JLabel("Inventario sincronizado en tiempo real con MySQL");
         syncLbl.setFont(ThemeManager.smallBold());
         syncLbl.setForeground(ThemeManager.successText());
         foot.add(footerLabel, BorderLayout.WEST);

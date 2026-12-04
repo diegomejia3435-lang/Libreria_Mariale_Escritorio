@@ -70,7 +70,7 @@ public class DashboardPanel extends JPanel implements RefreshablePanel {
         hLeft.add(title);
         hLeft.add(sub);
 
-        JLabel dateLbl = new JLabel("📅 " + UiComponents.todayLong());
+        JLabel dateLbl = new JLabel("" + UiComponents.todayLong());
         dateLbl.setFont(ThemeManager.smallBold());
         dateLbl.setForeground(ThemeManager.textPrimary());
         header.add(hLeft, BorderLayout.WEST);
@@ -87,7 +87,7 @@ public class DashboardPanel extends JPanel implements RefreshablePanel {
             alertBanner.setMaximumSize(new Dimension(Integer.MAX_VALUE, 68));
             alertBanner.setAlignmentX(Component.LEFT_ALIGNMENT);
 
-            JLabel alertTxt = new JLabel("⚠️ Alerta de reposición: Tienes " + data.productosCriticos()
+            JLabel alertTxt = new JLabel("[!] Alerta de reposición: Tienes " + data.productosCriticos()
                     + " productos con 4 unidades o menos (" + data.productosAgotados() + " agotados y "
                     + data.productosBajoStock() + " en bajo stock).");
             alertTxt.setFont(ThemeManager.bodyBold());
@@ -156,7 +156,7 @@ public class DashboardPanel extends JPanel implements RefreshablePanel {
             noteBox.setBorder(new EmptyBorder(10, 14, 10, 14));
             noteBox.setMaximumSize(new Dimension(Integer.MAX_VALUE, 48));
             noteBox.setAlignmentX(Component.LEFT_ALIGNMENT);
-            JLabel noteLbl = new JLabel("ℹ️ La gestión del catálogo, costos de compra, reposición y reportes financieros están reservados para la propietaria.");
+            JLabel noteLbl = new JLabel("[i] La gestión del catálogo, costos de compra, reposición y reportes financieros están reservados para la propietaria.");
             noteLbl.setFont(ThemeManager.smallBold());
             noteLbl.setForeground(ThemeManager.textPrimary());
             noteBox.add(noteLbl, BorderLayout.CENTER);

@@ -164,11 +164,11 @@ public class MainFrame extends JFrame {
         JPanel navTabs = new JPanel(new FlowLayout(FlowLayout.CENTER, 6, 0));
         navTabs.setOpaque(false);
         boolean owner = user.rol() == Rol.PROPIETARIA;
-        addNavTab(navTabs, "INICIO", "🏠 Inicio");
-        if (owner) addNavTab(navTabs, "PRODUCTOS", "📦 Productos");
-        addNavTab(navTabs, "VENTAS", "🛒 Ventas");
-        addNavTab(navTabs, "INVENTARIO", "📋 Inventario");
-        if (owner) addNavTab(navTabs, "REPORTES", "📊 Reportes");
+        addNavTab(navTabs, "INICIO", "Inicio");
+        if (owner) addNavTab(navTabs, "PRODUCTOS", "Productos");
+        addNavTab(navTabs, "VENTAS", "Ventas");
+        addNavTab(navTabs, "INVENTARIO", "Inventario");
+        if (owner) addNavTab(navTabs, "REPORTES", "Reportes");
         navBar.add(navTabs, BorderLayout.CENTER);
 
         // Usuario y cerrar sesión
